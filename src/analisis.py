@@ -36,12 +36,14 @@ def filter_data(
         topeng = (df["tahun_laporan_awal"] <= tahun_akhir) & (df["tahun_laporan_akhir"] >= tahun_awal)
     else:
         topeng = df["tahun"].between(tahun_awal, tahun_akhir)
+    # Sel kategori kosong ditampilkan sebagai "Tidak diketahui" di grafik; pilihan yang sama di sidebar
+    # harus ikut menyaringnya, kalau tidak baris itu hilang diam-diam dari peta dan KPI.
     if pemicu is not None:
-        topeng &= df["pemicu"].isin(pemicu)
+        topeng &= df["pemicu"].fillna("Tidak diketahui").isin(pemicu)
     if wilayah is not None:
-        topeng &= df["wilayah"].isin(wilayah)
+        topeng &= df["wilayah"].fillna("Tidak diketahui").isin(wilayah)
     if jenis is not None:
-        topeng &= df["jenis"].isin(jenis)
+        topeng &= df["jenis"].fillna("Tidak diketahui").isin(jenis)
     if hanya_seluruh_jaringan:
         topeng &= df["cakupan_layanan"] != "Platform tertentu"
     return df[topeng].copy()
