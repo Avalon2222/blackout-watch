@@ -149,7 +149,8 @@ def urai_sinyal(data: list[Any]) -> pd.DataFrame:
             # Entitas tanpa data kadang berisi null di dalam list.
             if not isinstance(seri, dict):
                 continue
-            sumber = seri.get("datasource", "")
+            # datasource null harus jadi "", bukan None: groupby di normalisasi_sinyal membuang grup None.
+            sumber = seri.get("datasource") or ""
             nilai = seri.get("values") or []
             # bool adalah turunan int di Python; True/False bukan nilai sinyal yang sah.
             if not nilai or not all(v is None or (isinstance(v, (int, float)) and not isinstance(v, bool)) for v in nilai):
