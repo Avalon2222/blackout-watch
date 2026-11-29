@@ -768,3 +768,15 @@ def test_urai_sinyal_datasource_null_jadi_string_kosong():
     assert list(df["sumber"]) == ["", ""]
     hasil = ioda.normalisasi_sinyal(df)
     assert hasil["relatif"].notna().all()
+
+
+def test_rapikan_tanggal_perkiraan_tidak_peka_huruf():
+    mentah = pd.DataFrame([
+        _mentah(start_date_type="estimated "),
+        _mentah(area_name="Papua", start_date="2019-08-22", start_date_type="ESTIMATED", tahun_laporan=2019),
+        _mentah(area_name="Aceh", start_date="2020-01-05", start_date_type="Exact", tahun_laporan=2020),
+    ])
+    bersih = siapkan_data.rapikan(siapkan_data.gabungkan_duplikat(mentah))
+    perkiraan = bersih.set_index("daerah")["tanggal_perkiraan"]
+    assert bool(perkiraan["Nationwide"]) is True and bool(perkiraan["Papua"]) is True
+    assert bool(perkiraan["Aceh"]) is False
