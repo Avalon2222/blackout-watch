@@ -760,3 +760,11 @@ def test_muat_shutdown_durasi_inf_dan_negatif_jadi_kosong(tmp_path):
     assert hasil["durasi_hari"].iloc[2] == 2.0
     ring = analisis.ringkasan(hasil)
     assert ring["hari"] == 2.0 and ring["median_hari"] == 2.0
+
+
+def test_urai_sinyal_datasource_null_jadi_string_kosong():
+    data = [[{"datasource": None, "values": [10, 20], "step": 300, "from": 1_700_000_000}]]
+    df = ioda.urai_sinyal(data)
+    assert list(df["sumber"]) == ["", ""]
+    hasil = ioda.normalisasi_sinyal(df)
+    assert hasil["relatif"].notna().all()
