@@ -214,7 +214,8 @@ def rapikan(df: pd.DataFrame) -> pd.DataFrame:
     keluaran["platform"] = df.apply(daftar_platform, axis=1)
     keluaran["keterangan"] = df["event"].fillna("").astype(str).str.strip().replace({"NA": "", "None": ""}).str.slice(0, 600)
     keluaran["sumber_url"] = df["info_source_link"].fillna("").astype(str).str.strip().replace({"NA": "", "None": ""})
-    keluaran["tanggal_perkiraan"] = df["start_date_type"].map(lambda v: str(v).strip() == "Estimated")
+    # Lembar STOP menulis "Estimated"/"estimated"/"ESTIMATED" bergantian; samakan huruf seperti _peta.
+    keluaran["tanggal_perkiraan"] = df["start_date_type"].map(lambda v: str(v).strip().lower() == "estimated")
     keluaran = keluaran[keluaran["mulai"].notna()].copy()
     keluaran.insert(0, "id", range(1, len(keluaran) + 1))
     return keluaran[KOLOM_KELUARAN].reset_index(drop=True)
