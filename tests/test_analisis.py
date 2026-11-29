@@ -734,3 +734,15 @@ def test_info_negara_tidak_peka_huruf():
     assert info_negara(" indonesia ") == ("IDN", "Indonesia", "Asia")
     assert info_negara("myanmar; Laos")[0] == "MMR"
     assert info_negara("Narnia") == ("", "Narnia", "Lainnya")
+
+
+def test_filter_data_kategori_kosong_ikut_pilihan_tidak_diketahui(df_kecil):
+    df = df_kecil.copy()
+    df.loc[df.index[0], "pemicu"] = None
+    df.loc[df.index[1], "jenis"] = None
+    hasil = analisis.filter_data(df, 2016, 2025, pemicu=["Tidak diketahui"], jenis=["Pemutusan", "Tidak diketahui"])
+    assert list(hasil["id"]) == [1]
+    hasil = analisis.filter_data(df, 2016, 2025, jenis=["Tidak diketahui"])
+    assert list(hasil["id"]) == [2]
+    # pilihan lain tetap tidak menyertakan baris kosong
+    assert 1 not in set(analisis.filter_data(df, 2016, 2025, pemicu=["Unjuk rasa"])["id"])
