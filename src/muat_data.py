@@ -35,6 +35,9 @@ def muat_shutdown(path: Path | None = None) -> pd.DataFrame:
     # Sel angka yang terisi teks ("-", "?") membuat sum/median dan perbandingan tahun gagal; jadikan NaN.
     for kolom in ["durasi_hari", "tahun_laporan_awal", "tahun_laporan_akhir"]:
         df[kolom] = pd.to_numeric(df[kolom], errors="coerce")
+    # Durasi tak hingga atau negatif adalah data rusak: total hari di KPI ikut jadi inf dan median kacau.
+    durasi = df["durasi_hari"]
+    df["durasi_hari"] = durasi.where(durasi.notna() & (durasi >= 0) & (durasi != float("inf")))
     return df
 
 
