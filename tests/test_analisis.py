@@ -746,3 +746,17 @@ def test_filter_data_kategori_kosong_ikut_pilihan_tidak_diketahui(df_kecil):
     assert list(hasil["id"]) == [2]
     # pilihan lain tetap tidak menyertakan baris kosong
     assert 1 not in set(analisis.filter_data(df, 2016, 2025, pemicu=["Unjuk rasa"])["id"])
+
+
+def test_muat_shutdown_durasi_inf_dan_negatif_jadi_kosong(tmp_path):
+    df = muat_data.muat_shutdown().head(3).copy()
+    df.loc[df.index[0], "durasi_hari"] = float("inf")
+    df.loc[df.index[1], "durasi_hari"] = -4.0
+    df.loc[df.index[2], "durasi_hari"] = 2.0
+    path = tmp_path / "shutdown.csv"
+    df.to_csv(path, index=False)
+    hasil = muat_data.muat_shutdown(path)
+    assert pd.isna(hasil["durasi_hari"].iloc[0]) and pd.isna(hasil["durasi_hari"].iloc[1])
+    assert hasil["durasi_hari"].iloc[2] == 2.0
+    ring = analisis.ringkasan(hasil)
+    assert ring["hari"] == 2.0 and ring["median_hari"] == 2.0
