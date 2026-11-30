@@ -281,3 +281,15 @@ def per_bulan(df: pd.DataFrame) -> pd.DataFrame:
     bulan = pd.to_datetime(df["mulai"], errors="coerce").dt.month.dropna().astype(int)
     jumlah = bulan.value_counts().reindex(range(1, 13), fill_value=0)
     return pd.DataFrame({"bulan": NAMA_BULAN, "jumlah": jumlah.to_numpy(dtype=int)})
+
+
+def terlama(df: pd.DataFrame, n: int = 10) -> pd.DataFrame:
+    """n pemutusan dengan durasi terpanjang yang diketahui, untuk tabel "rekor" di tab tren.
+
+    Durasi kosong/inf/teks dilewati; durasi seri diurutkan menurut tanggal mulai paling awal.
+    """
+    kolom = ["negara", "daerah", "mulai", "selesai", "durasi_hari", "pemicu", "status"]
+    durasi = pd.to_numeric(df["durasi_hari"], errors="coerce").replace([float("inf"), float("-inf")], float("nan"))
+    kerja = df.assign(durasi_hari=durasi)[durasi.notna()]
+    kerja = kerja.sort_values(["durasi_hari", "mulai"], ascending=[False, True], kind="mergesort")
+    return kerja.head(max(n, 0))[[k for k in kolom if k in kerja.columns]].reset_index(drop=True)

@@ -347,6 +347,15 @@ with tab_tren:
         fig.update_traces(textposition="outside", cliponaxis=False)
         st.plotly_chart(rapikan(fig, 380), width="stretch")
         st.caption(f"Median {ring['median_hari']:.0f} hari. Durasi tidak diketahui untuk pemutusan tanpa tanggal selesai yang terdokumentasi.")
+        with st.expander("🏆 10 pemutusan terlama"):
+            st.dataframe(
+                analisis.terlama(df, 10), width="stretch", hide_index=True,
+                column_config={
+                    "mulai": st.column_config.DateColumn("Mulai", format="DD MMM YYYY"),
+                    "selesai": st.column_config.DateColumn("Selesai", format="DD MMM YYYY"),
+                    "durasi_hari": st.column_config.NumberColumn("Hari", format="%.0f"),
+                },
+            )
     with kanan:
         pp = analisis.platform_per_tahun(df)
         pp = pp[pp["tahun"] >= TAHUN_MIN]
