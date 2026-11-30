@@ -780,3 +780,20 @@ def test_rapikan_tanggal_perkiraan_tidak_peka_huruf():
     perkiraan = bersih.set_index("daerah")["tanggal_perkiraan"]
     assert bool(perkiraan["Nationwide"]) is True and bool(perkiraan["Papua"]) is True
     assert bool(perkiraan["Aceh"]) is False
+
+
+def test_per_bulan_selalu_12_bulan_berurutan(df_kecil):
+    hasil = analisis.per_bulan(df_kecil)
+    assert list(hasil["bulan"]) == analisis.NAMA_BULAN
+    # df_kecil: Agu x2 (2019), Mei, Feb, Mar (2021), Jun (2023)
+    assert dict(zip(hasil["bulan"], hasil["jumlah"])) == {
+        "Jan": 0, "Feb": 1, "Mar": 1, "Apr": 0, "Mei": 1, "Jun": 1,
+        "Jul": 0, "Agu": 2, "Sep": 0, "Okt": 0, "Nov": 0, "Des": 0,
+    }
+
+
+def test_per_bulan_melewati_tanggal_kosong():
+    df = pd.DataFrame({"mulai": pd.to_datetime(["2020-01-05", None, "2021-01-09"])})
+    hasil = analisis.per_bulan(df)
+    assert int(hasil["jumlah"].sum()) == 2
+    assert int(hasil.loc[hasil["bulan"] == "Jan", "jumlah"].iloc[0]) == 2
