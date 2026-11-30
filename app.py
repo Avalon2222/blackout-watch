@@ -667,10 +667,13 @@ sebaliknya. Korelasi bukan sebab-akibat: keduanya bisa sama-sama akibat dari pem
 # TAB 6: DATA & SUMBER
 # ----------------------------------------------------------------------------
 with tab_data:
-    st.subheader(f"Pemutusan sesuai filter ({ribuan(len(df))} baris)")
+    kata_cari = st.text_input("🔎 Cari di tabel", placeholder="mis. india kashmir, ujian, whatsapp",
+                              help="Semua kata harus muncul di negara, daerah, pemicu, platform, atau keterangan.")
+    df_tabel = analisis.cari(df, kata_cari)
+    st.subheader(f"Pemutusan sesuai filter ({ribuan(len(df_tabel))} baris)")
     kolom_tampil = ["tahun", "mulai", "selesai", "durasi_hari", "negara", "daerah", "jenis", "jaringan", "cakupan_layanan",
                     "pemicu", "alasan_pemerintah", "diperintahkan_oleh", "kekerasan", "platform", "status", "keterangan", "sumber_url"]
-    tampil = df[kolom_tampil].sort_values("mulai", ascending=False)
+    tampil = df_tabel[kolom_tampil].sort_values("mulai", ascending=False)
     st.dataframe(
         tampil, width="stretch", hide_index=True, height=420,
         column_config={
@@ -680,7 +683,7 @@ with tab_data:
             "durasi_hari": st.column_config.NumberColumn("Hari", format="%.0f"),
         },
     )
-    st.download_button("⬇️ Download CSV (sesuai filter)", df.to_csv(index=False).encode("utf-8"),
+    st.download_button("⬇️ Download CSV (sesuai filter)", df_tabel.to_csv(index=False).encode("utf-8"),
                        f"shutdown_{tahun_awal}_{tahun_akhir}.csv", "text/csv")
 
     st.subheader("Sumber")

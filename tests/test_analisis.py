@@ -813,3 +813,17 @@ def test_terlama_melewati_durasi_kosong_dan_batas_negatif(df_kecil):
     # durasi seri (1 hari) urut menurut tanggal mulai
     satu_hari = semua[semua["durasi_hari"] == 1.0]
     assert list(satu_hari["mulai"]) == sorted(satu_hari["mulai"])
+
+
+def test_cari_semua_kata_harus_ada(df_kecil):
+    df = df_kecil.assign(daerah=["Kashmir", "Manipur", "Papua", "", "Rakhine", ""])
+    assert list(analisis.cari(df, "india KASHMIR")["id"]) == [1]
+    assert list(analisis.cari(df, "  papua ")["negara"]) == ["Indonesia"]
+    assert analisis.cari(df, "india papua").empty
+
+
+def test_cari_kata_kosong_mengembalikan_semua(df_kecil):
+    assert len(analisis.cari(df_kecil, "")) == len(df_kecil)
+    assert len(analisis.cari(df_kecil, None)) == len(df_kecil)
+    # karakter regex diperlakukan sebagai teks biasa
+    assert analisis.cari(df_kecil, "(").empty

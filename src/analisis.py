@@ -293,3 +293,19 @@ def terlama(df: pd.DataFrame, n: int = 10) -> pd.DataFrame:
     kerja = df.assign(durasi_hari=durasi)[durasi.notna()]
     kerja = kerja.sort_values(["durasi_hari", "mulai"], ascending=[False, True], kind="mergesort")
     return kerja.head(max(n, 0))[[k for k in kolom if k in kerja.columns]].reset_index(drop=True)
+
+
+def cari(df: pd.DataFrame, kata: str, kolom: tuple[str, ...] = ("negara", "daerah", "pemicu", "platform", "keterangan")) -> pd.DataFrame:
+    """Baris yang memuat semua kata kunci (tidak peka huruf besar-kecil) di salah satu kolom teks.
+
+    "india kashmir" cocok dengan baris India di daerah Kashmir; kata kosong mengembalikan semua baris.
+    """
+    potongan = str(kata or "").lower().split()
+    if not potongan:
+        return df.copy()
+    ada = [k for k in kolom if k in df.columns]
+    teks = df[ada].fillna("").astype(str).agg(" ".join, axis=1).str.lower() if ada else pd.Series("", index=df.index)
+    topeng = pd.Series(True, index=df.index)
+    for p in potongan:
+        topeng &= teks.str.contains(p, regex=False)
+    return df[topeng].copy()
