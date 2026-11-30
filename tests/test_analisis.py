@@ -797,3 +797,19 @@ def test_per_bulan_melewati_tanggal_kosong():
     hasil = analisis.per_bulan(df)
     assert int(hasil["jumlah"].sum()) == 2
     assert int(hasil.loc[hasil["bulan"] == "Jan", "jumlah"].iloc[0]) == 2
+
+
+def test_terlama_urut_dari_durasi_terpanjang(df_kecil):
+    hasil = analisis.terlama(df_kecil, n=3)
+    assert list(hasil["durasi_hari"]) == [213.0, 15.0, 3.0]
+    assert hasil["negara"].iloc[0] == "India"
+
+
+def test_terlama_melewati_durasi_kosong_dan_batas_negatif(df_kecil):
+    assert analisis.terlama(df_kecil, n=-1).empty
+    semua = analisis.terlama(df_kecil, n=100)
+    # satu baris di df_kecil durasinya NaN
+    assert len(semua) == len(df_kecil) - 1
+    # durasi seri (1 hari) urut menurut tanggal mulai
+    satu_hari = semua[semua["durasi_hari"] == 1.0]
+    assert list(satu_hari["mulai"]) == sorted(satu_hari["mulai"])
