@@ -267,3 +267,17 @@ def korelasi_konflik(gabung: pd.DataFrame) -> dict:
         "persen": float(len(dengan) / len(konflik) * 100) if len(konflik) else 0.0,
         "shutdown_di_negara_konflik": float(konflik["shutdown"].sum() / total_shutdown * 100) if total_shutdown else 0.0,
     }
+
+
+NAMA_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+
+
+def per_bulan(df: pd.DataFrame) -> pd.DataFrame:
+    """Jumlah pemutusan menurut bulan mulai (Jan-Des), untuk melihat pola musiman seperti musim ujian.
+
+    Selalu 12 baris berurutan; bulan tanpa pemutusan tetap muncul dengan jumlah 0, dan baris tanpa tanggal
+    mulai dilewati.
+    """
+    bulan = pd.to_datetime(df["mulai"], errors="coerce").dt.month.dropna().astype(int)
+    jumlah = bulan.value_counts().reindex(range(1, 13), fill_value=0)
+    return pd.DataFrame({"bulan": NAMA_BULAN, "jumlah": jumlah.to_numpy(dtype=int)})

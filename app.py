@@ -355,6 +355,13 @@ with tab_tren:
         fig.update_layout(xaxis=dict(dtick=1))
         st.plotly_chart(rapikan(fig, 400, legenda_bawah=True), use_container_width=True)
 
+    pb = analisis.per_bulan(df)
+    fig = px.bar(pb, x="bulan", y="jumlah", text="jumlah", title="Bulan apa internet paling sering diputus?",
+                 labels={"bulan": "", "jumlah": "Pemutusan dimulai"}, color_discrete_sequence=[UNGU])
+    fig.update_traces(textposition="outside", cliponaxis=False)
+    st.plotly_chart(rapikan(fig, 340), use_container_width=True)
+    st.caption("Menurut bulan mulai. Puncak musiman sering bertepatan dengan musim ujian sekolah atau pemilu.")
+
     st.subheader("Linimasa satu negara")
     daftar_negara = list(analisis.per_negara(df)["negara"])
     bawaan = daftar_negara.index("Myanmar") if "Myanmar" in daftar_negara else 0
