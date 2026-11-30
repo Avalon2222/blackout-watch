@@ -240,7 +240,7 @@ with tab_peta:
     )
     fig.update_layout(coloraxis_colorbar=dict(title=None, tickvals=np.log10(tik), ticktext=[str(t) for t in tik],
                                               len=0.6, thickness=12, x=0.99))
-    st.plotly_chart(gaya_peta_dunia(rapikan(fig, 560)), use_container_width=True)
+    st.plotly_chart(gaya_peta_dunia(rapikan(fig, 560)), width="stretch")
     st.caption("Negara abu-abu tidak memiliki pemutusan terdokumentasi dalam rentang filter. Skala logaritmik: India "
                "(hampir separuh data dunia) akan membuat negara lain tak terlihat jika skalanya linier.")
 
@@ -254,7 +254,7 @@ with tab_peta:
         fig.update_traces(textposition="outside", cliponaxis=False)
         # MENGAPA: pewarnaan per pemicu memecah data jadi beberapa trace, sehingga urutan sumbu Y harus dipaksa manual
         fig.update_yaxes(categoryorder="array", categoryarray=top["negara"].tolist())
-        st.plotly_chart(rapikan(fig, 460, legenda_bawah=True), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 460, legenda_bawah=True), width="stretch")
     with kanan:
         peringkat, jumlah_id = analisis.peringkat_negara(df, "Indonesia")
         if peringkat:
@@ -266,7 +266,7 @@ with tab_peta:
                      color_discrete_sequence=["#a78bfa", "#60a5fa", "#f87171", "#34d399", "#facc15", "#fb923c", "#9ca3af"])
         fig.update_traces(textinfo="percent+label", textfont_size=11)
         fig.update_layout(showlegend=False)
-        st.plotly_chart(rapikan(fig, 380), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 380), width="stretch")
 
     if mode_belajar:
         with st.expander("🎓 Di balik peta ini"):
@@ -302,7 +302,7 @@ with tab_tren:
         fig.add_trace(go.Scatter(x=aktif["tahun"], y=aktif["aktif"], mode="lines+markers", name="Aktif pada tahun itu (cara Access Now)",
                                  line=dict(color="#e8e8f0", width=2, dash="dot"), marker=dict(size=7)))
         fig.update_layout(barmode="stack", xaxis=dict(dtick=1))
-        st.plotly_chart(rapikan(fig, 480, legenda_bawah=True), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 480, legenda_bawah=True), width="stretch")
         st.caption("Batang: pemutusan menurut tahun ia dimulai. Garis putus-putus: jumlah yang tercatat aktif pada tahun itu "
                    "(pemutusan lintas tahun dihitung berulang), yakni angka yang dipakai laporan tahunan Access Now.")
     with kanan:
@@ -312,7 +312,7 @@ with tab_tren:
                      labels={"jumlah": "Pemutusan", "pemicu": ""})
         fig.update_traces(texttemplate="%{text}%", textposition="outside", cliponaxis=False)
         fig.update_layout(showlegend=False)
-        st.plotly_chart(rapikan(fig, 440), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 440), width="stretch")
 
     st.subheader("Pemicu sebenarnya vs alasan resmi")
     pasangan = analisis.pemicu_vs_alasan(df, minimal=max(3, len(df) // 150))
@@ -333,7 +333,7 @@ with tab_tren:
             ),
         ))
         fig.update_layout(title="Kiri: apa yang terjadi di lapangan · Kanan: apa kata pemerintah", font=dict(size=12))
-        st.plotly_chart(rapikan(fig, 520), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 520), width="stretch")
         st.caption("Pasangan dengan jumlah sangat kecil disembunyikan agar diagram terbaca. 'Tidak disebutkan' berarti "
                    "tidak ada pernyataan resmi yang ditemukan Access Now.")
     else:
@@ -345,7 +345,7 @@ with tab_tren:
         fig = px.bar(sd, x="kategori", y="jumlah", text="jumlah", title="Berapa lama internet padam?",
                      labels={"kategori": "", "jumlah": "Pemutusan"}, color_discrete_sequence=[UNGU])
         fig.update_traces(textposition="outside", cliponaxis=False)
-        st.plotly_chart(rapikan(fig, 380), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 380), width="stretch")
         st.caption(f"Median {ring['median_hari']:.0f} hari. Durasi tidak diketahui untuk pemutusan tanpa tanggal selesai yang terdokumentasi.")
     with kanan:
         pp = analisis.platform_per_tahun(df)
@@ -353,13 +353,13 @@ with tab_tren:
         fig = px.line(pp, x="tahun", y="jumlah", color="platform", markers=True,
                       title="Platform yang ikut diblokir, per tahun", labels={"jumlah": "Pemutusan yang menyebut platform", "tahun": "", "platform": ""})
         fig.update_layout(xaxis=dict(dtick=1))
-        st.plotly_chart(rapikan(fig, 400, legenda_bawah=True), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 400, legenda_bawah=True), width="stretch")
 
     pb = analisis.per_bulan(df)
     fig = px.bar(pb, x="bulan", y="jumlah", text="jumlah", title="Bulan apa internet paling sering diputus?",
                  labels={"bulan": "", "jumlah": "Pemutusan dimulai"}, color_discrete_sequence=[UNGU])
     fig.update_traces(textposition="outside", cliponaxis=False)
-    st.plotly_chart(rapikan(fig, 340), use_container_width=True)
+    st.plotly_chart(rapikan(fig, 340), width="stretch")
     st.caption("Menurut bulan mulai. Puncak musiman sering bertepatan dengan musim ujian sekolah atau pemilu.")
 
     st.subheader("Linimasa satu negara")
@@ -371,7 +371,7 @@ with tab_tren:
                       color_discrete_map=WARNA_PEMICU, hover_data={"durasi_hari": True, "jaringan": True, "platform": True, "label": False},
                       title=f"{len(gantt)} pemutusan terbaru di {negara_gantt}", labels={"label": "", "pemicu": ""})
     fig.update_yaxes(autorange="reversed", tickfont=dict(size=10))
-    st.plotly_chart(rapikan(fig, max(320, 22 * len(gantt) + 120)), use_container_width=True)
+    st.plotly_chart(rapikan(fig, max(320, 22 * len(gantt) + 120)), width="stretch")
 
     if mode_belajar:
         with st.expander("🎓 Membaca grafik tren dan Sankey"):
@@ -421,7 +421,7 @@ with tab_indo:
         ))
     fig.update_yaxes(autorange="reversed", tickfont=dict(size=11))
     fig.update_xaxes(range=["2016-01-01", f"{TAHUN_MAX + 1}-06-30"])
-    st.plotly_chart(rapikan(fig, 420), use_container_width=True)
+    st.plotly_chart(rapikan(fig, 420), width="stretch")
     st.caption("Pemblokiran Grindr dkk. (2016) dan Telegram (2018) berstatus 'berlangsung' pada catatan terakhir, "
                "sehingga batangnya memanjang sampai akhir data. Pemutusan jaringan penuh hanya terjadi di Papua.")
 
@@ -464,7 +464,7 @@ with tab_indo:
         fig.for_each_trace(lambda t: t.update(name=ioda.NAMA_SUMBER.get(t.name, t.name)))
         fig.add_hline(y=1.0, line_dash="dot", line_color="#6b7280")
         fig.update_yaxes(range=[0, max(1.3, float(norm["relatif"].max()) * 1.05 if norm["relatif"].notna().any() else 1.3)])
-        st.plotly_chart(rapikan(fig, 360), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 360), width="stretch")
         waktu_akhir = norm["waktu"].max()
         st.caption(
             f"{'Data live IODA' if asal_sinyal == 'live' else 'Potret tersimpan'}, titik terakhir {tanggal_id(waktu_akhir)} "
@@ -482,7 +482,7 @@ with tab_indo:
         tampil["sumber"] = tampil["sumber"].map(ioda.NAMA_SUMBER).fillna(tampil["sumber"])
         st.dataframe(tampil[["mulai", "durasi_menit", "sumber", "skor"]].rename(
             columns={"mulai": "Mulai", "durasi_menit": "Durasi (menit)", "sumber": "Sinyal", "skor": "Skor IODA"}),
-            use_container_width=True, hide_index=True, height=min(400, 38 * len(tampil) + 40))
+            width="stretch", hide_index=True, height=min(400, 38 * len(tampil) + 40))
         st.caption("Deteksi tingkat negara hanya menangkap gangguan besar. Pemutusan satu kabupaten di Papua biasanya terlalu kecil "
                    "untuk menggeser sinyal nasional Indonesia; itulah sebabnya catatan manusia (Access Now) tetap diperlukan.")
 
@@ -538,7 +538,7 @@ with tab_live:
         )
         fig.update_layout(coloraxis_showscale=False)
         fig.update_traces(marker=dict(line=dict(width=0.5, color="#0b0d14"), opacity=0.85))
-        st.plotly_chart(gaya_peta_dunia(rapikan(fig, 520)), use_container_width=True)
+        st.plotly_chart(gaya_peta_dunia(rapikan(fig, 520)), width="stretch")
         st.caption("Skor IODA = seberapa jauh dan seberapa lama sinyal menyimpang dari normal; nilainya tidak punya satuan dan "
                    "hanya untuk membandingkan. Pulau kecil sering muncul karena satu kabel putus sudah cukup menggelapkan seluruh sinyal.")
 
@@ -547,7 +547,7 @@ with tab_live:
             top_live = rl.sort_values("skor_total", ascending=False).head(15)
             st.dataframe(top_live[["nama", "jumlah_kejadian", "skor_total"]].rename(
                 columns={"nama": "Negara", "jumlah_kejadian": "Kejadian", "skor_total": "Skor"}),
-                use_container_width=True, hide_index=True, column_config={"Skor": st.column_config.NumberColumn(format="%.0f")})
+                width="stretch", hide_index=True, column_config={"Skor": st.column_config.NumberColumn(format="%.0f")})
         with kanan:
             if not kejadian_live.empty:
                 kl = kejadian_live.copy()
@@ -559,7 +559,7 @@ with tab_live:
                                  log_y=True, title=f"Setiap kejadian: kapan dan berapa lama ({len(kl)} kejadian)",
                                  labels={"mulai": "", "durasi_menit": "Durasi (menit, log)", "sumber": ""})
                 fig.for_each_trace(lambda t: t.update(name=ioda.NAMA_SUMBER.get(t.name, t.name)))
-                st.plotly_chart(rapikan(fig, 400), use_container_width=True)
+                st.plotly_chart(rapikan(fig, 400), width="stretch")
 
     if mode_belajar:
         with st.expander("🎓 Bagaimana IODA tahu internet suatu negara mati?"):
@@ -609,7 +609,7 @@ with tab_konflik:
                      labels={"korban_plot": "Korban konflik bersenjata (log)", "shutdown_plot": "Pemutusan internet (log)", "sorot": ""})
     fig.add_vline(x=25, line_dash="dot", line_color="#6b7280", annotation_text="ambang konflik UCDP (25)", annotation_position="top left")
     fig.update_traces(marker=dict(size=9))
-    st.plotly_chart(rapikan(fig, 500), use_container_width=True)
+    st.plotly_chart(rapikan(fig, 500), width="stretch")
     st.caption("Negara-tahun tanpa pemutusan digambar di 0,5 agar tetap terlihat pada sumbu log. Titik merah = Indonesia.")
 
     kiri, kanan = st.columns(2)
@@ -627,13 +627,13 @@ with tab_konflik:
                      labels={"jumlah": "Negara-tahun", "kelompok": ""})
         fig.update_traces(textposition="outside", cliponaxis=False)
         fig.update_layout(showlegend=False)
-        st.plotly_chart(rapikan(fig, 320), use_container_width=True)
+        st.plotly_chart(rapikan(fig, 320), width="stretch")
     with kanan:
         tanpa = titik[(titik["shutdown"] >= 3) & (titik["korban"] < 25)].sort_values("shutdown", ascending=False).head(10)
         st.markdown("**Rajin memutus internet tanpa perang di dalam negeri** (≥ 3 pemutusan, < 25 korban konflik):")
         st.dataframe(tanpa[["negara", "tahun", "shutdown", "korban"]].rename(
             columns={"negara": "Negara", "tahun": "Tahun", "shutdown": "Pemutusan", "korban": "Korban konflik"}),
-            use_container_width=True, hide_index=True)
+            width="stretch", hide_index=True)
 
     if mode_belajar:
         with st.expander("🎓 Menggabungkan dua dataset yang tidak saling kenal"):
@@ -663,7 +663,7 @@ with tab_data:
                     "pemicu", "alasan_pemerintah", "diperintahkan_oleh", "kekerasan", "platform", "status", "keterangan", "sumber_url"]
     tampil = df[kolom_tampil].sort_values("mulai", ascending=False)
     st.dataframe(
-        tampil, use_container_width=True, hide_index=True, height=420,
+        tampil, width="stretch", hide_index=True, height=420,
         column_config={
             "mulai": st.column_config.DateColumn("Mulai", format="DD MMM YYYY"),
             "selesai": st.column_config.DateColumn("Selesai", format="DD MMM YYYY"),
