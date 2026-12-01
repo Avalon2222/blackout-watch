@@ -371,3 +371,31 @@ def pemicu_per_wilayah(df: pd.DataFrame) -> pd.DataFrame:
     tabel = pd.crosstab(kerja["wilayah"], kerja["pemicu"], normalize="index") * 100
     urutan = [p for p in URUTAN_PEMICU if p in tabel.columns] + [p for p in tabel.columns if p not in URUTAN_PEMICU]
     return tabel[urutan].round(1)
+
+
+def insight_otomatis(df: pd.DataFrame) -> list[str]:
+    """Beberapa kalimat temuan singkat dari data yang sedang difilter, untuk dibaca sebelum melihat grafik.
+
+    Kalimat yang datanya tidak ada (misalnya durasi kosong semua) dilewati, jadi daftar bisa lebih pendek.
+    """
+    if df.empty:
+        return []
+    kalimat = []
+    tahun = pd.to_numeric(df["tahun"], errors="coerce").dropna().astype(int)
+    if len(tahun):
+        per_th = tahun.value_counts().sort_index()
+        puncak = int(per_th.idxmax())  # idxmax pada indeks terurut -> tahun paling awal jika seri
+        kalimat.append(f"Tahun tersibuk: {puncak} dengan {int(per_th.max())} pemutusan dimulai.")
+    negara = df["negara"].dropna().value_counts()
+    if len(negara):
+        porsi = negara.iloc[0] / len(df) * 100
+        kalimat.append(f"{negara.index[0]} menyumbang {porsi:.0f}% dari semua pemutusan pada filter ini.")
+    pemicu = df["pemicu"].dropna()
+    pemicu = pemicu[pemicu != "Tidak diketahui"].value_counts()
+    if len(pemicu):
+        kalimat.append(f"Pemicu paling umum: {pemicu.index[0].lower()} ({int(pemicu.iloc[0])} kasus).")
+    durasi = pd.to_numeric(df["durasi_hari"], errors="coerce")
+    if durasi.notna().any():
+        lebih_seminggu = (durasi > 7).sum() / durasi.notna().sum() * 100
+        kalimat.append(f"{lebih_seminggu:.0f}% pemutusan yang durasinya diketahui berlangsung lebih dari seminggu.")
+    return kalimat

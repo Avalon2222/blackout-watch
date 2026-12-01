@@ -223,6 +223,9 @@ tab_peta, tab_tren, tab_indo, tab_live, tab_konflik, tab_data, tab_cara = st.tab
 # TAB 1: PETA DUNIA
 # ----------------------------------------------------------------------------
 with tab_peta:
+    temuan = analisis.insight_otomatis(df)
+    if temuan:
+        st.markdown("**Temuan cepat:**\n" + "\n".join(f"- {k}" for k in temuan))
     negara_agg = analisis.per_negara(df)
     metrik_peta = st.radio("Warna peta menurut", ["jumlah", "hari"], horizontal=True,
                            format_func=lambda m: {"jumlah": "Jumlah pemutusan", "hari": "Total hari gelap"}[m])

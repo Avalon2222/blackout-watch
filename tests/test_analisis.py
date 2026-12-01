@@ -872,3 +872,18 @@ def test_pemicu_per_wilayah_tiap_baris_100_persen(df_kecil):
 
 def test_pemicu_per_wilayah_kosong(df_kecil):
     assert analisis.pemicu_per_wilayah(df_kecil.iloc[0:0]).empty
+
+
+def test_insight_otomatis_isi_kalimat(df_kecil):
+    kalimat = analisis.insight_otomatis(df_kecil)
+    assert kalimat[0] == "Tahun tersibuk: 2021 dengan 3 pemutusan dimulai."
+    assert any(k.startswith("India menyumbang 33%") for k in kalimat)
+    assert any("unjuk rasa (3 kasus)" in k for k in kalimat)
+    # Durasi diketahui: 213, 3, 15, 1, 1 -> 2 dari 5 lebih dari seminggu.
+    assert any(k.startswith("40% pemutusan") for k in kalimat)
+
+
+def test_insight_otomatis_kosong_dan_tanpa_durasi(df_kecil):
+    assert analisis.insight_otomatis(df_kecil.iloc[0:0]) == []
+    tanpa_durasi = df_kecil.assign(durasi_hari=float("nan"))
+    assert not any("seminggu" in k for k in analisis.insight_otomatis(tanpa_durasi))
