@@ -324,6 +324,13 @@ with tab_tren:
         fig.update_layout(showlegend=False)
         st.plotly_chart(rapikan(fig, 440), width="stretch")
 
+    pw = analisis.pemicu_per_wilayah(df)
+    if not pw.empty:
+        fig = px.imshow(pw, text_auto=".0f", aspect="auto", color_continuous_scale=SKALA_UNGU,
+                        title="Pemicu di tiap wilayah (% pemutusan di wilayah itu)",
+                        labels={"x": "", "y": "", "color": "%"})
+        st.plotly_chart(rapikan(fig, 360), width="stretch")
+
     st.subheader("Pemicu sebenarnya vs alasan resmi")
     pasangan = analisis.pemicu_vs_alasan(df, minimal=max(3, len(df) // 150))
     if len(pasangan) >= 2:
