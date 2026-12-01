@@ -309,3 +309,28 @@ def cari(df: pd.DataFrame, kata: str, kolom: tuple[str, ...] = ("negara", "daera
     for p in potongan:
         topeng &= teks.str.contains(p, regex=False)
     return df[topeng].copy()
+
+
+def bandingkan_negara(df: pd.DataFrame, negara_a: str, negara_b: str) -> pd.DataFrame:
+    """Tabel perbandingan dua negara berdampingan: jumlah, hari gelap, median durasi, pemicu utama, rentang tahun.
+
+    Baris = metrik, kolom = nama negara. Negara tanpa data tetap muncul dengan angka 0 dan "-".
+    """
+    metrik = ["Pemutusan", "Total hari gelap", "Median durasi (hari)", "Masih berlangsung", "Pemicu utama",
+              "Tahun pertama", "Tahun terakhir"]
+    kolom = {}
+    for negara in (negara_a, negara_b):
+        bagian = df[df["negara"] == negara]
+        durasi = pd.to_numeric(bagian["durasi_hari"], errors="coerce")
+        pemicu = bagian["pemicu"].dropna()
+        kolom[negara] = [
+            len(bagian),
+            round(float(durasi.fillna(0).sum()), 1),
+            round(float(durasi.median()), 1) if durasi.notna().any() else 0.0,
+            int((bagian["status"] == "Berlangsung").sum()),
+            str(pemicu.value_counts().index[0]) if len(pemicu) else "-",
+            int(bagian["tahun"].min()) if len(bagian) else "-",
+            int(bagian["tahun"].max()) if len(bagian) else "-",
+        ]
+    # Dua negara yang sama cukup satu kolom (dict menimpa kunci yang sama).
+    return pd.DataFrame(kolom, index=metrik).astype(str).rename_axis("metrik").reset_index()
