@@ -858,3 +858,17 @@ def test_perubahan_tahunan_isi_tahun_kosong_dan_persen(df_kecil):
 
 def test_perubahan_tahunan_data_kosong(df_kecil):
     assert analisis.perubahan_tahunan(df_kecil.iloc[0:0]).empty
+
+
+def test_pemicu_per_wilayah_tiap_baris_100_persen(df_kecil):
+    hasil = analisis.pemicu_per_wilayah(df_kecil)
+    assert set(hasil.index) == {"Asia", "Timur Tengah"}
+    assert hasil.sum(axis=1).round(0).eq(100).all()
+    assert hasil.loc["Asia", "Unjuk rasa"] == 60.0
+    assert hasil.loc["Timur Tengah", "Ujian sekolah"] == 100.0
+    # Urutan kolom mengikuti URUTAN_PEMICU (Unjuk rasa sebelum Ujian sekolah).
+    assert list(hasil.columns).index("Unjuk rasa") < list(hasil.columns).index("Ujian sekolah")
+
+
+def test_pemicu_per_wilayah_kosong(df_kecil):
+    assert analisis.pemicu_per_wilayah(df_kecil.iloc[0:0]).empty

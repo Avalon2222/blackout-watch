@@ -354,3 +354,20 @@ def perubahan_tahunan(df: pd.DataFrame) -> pd.DataFrame:
         "selisih": (jumlah - sebelumnya).to_numpy(),
         "persen": persen.to_numpy(),
     })
+
+
+def pemicu_per_wilayah(df: pd.DataFrame) -> pd.DataFrame:
+    """Persentase pemicu di tiap wilayah (baris = wilayah, kolom = pemicu, tiap baris berjumlah 100).
+
+    Dipakai untuk heatmap: apakah Afrika lebih sering karena ujian, Asia karena unjuk rasa, dan seterusnya.
+    Kolom mengikuti URUTAN_PEMICU; sel kosong diberi label "Tidak diketahui".
+    """
+    if df.empty:
+        return pd.DataFrame()
+    kerja = df.assign(
+        wilayah=df["wilayah"].fillna("Tidak diketahui"),
+        pemicu=df["pemicu"].fillna("Tidak diketahui"),
+    )
+    tabel = pd.crosstab(kerja["wilayah"], kerja["pemicu"], normalize="index") * 100
+    urutan = [p for p in URUTAN_PEMICU if p in tabel.columns] + [p for p in tabel.columns if p not in URUTAN_PEMICU]
+    return tabel[urutan].round(1)
