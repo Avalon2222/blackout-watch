@@ -305,6 +305,16 @@ with tab_tren:
         st.plotly_chart(rapikan(fig, 480, legenda_bawah=True), width="stretch")
         st.caption("Batang: pemutusan menurut tahun ia dimulai. Garis putus-putus: jumlah yang tercatat aktif pada tahun itu "
                    "(pemutusan lintas tahun dihitung berulang), yakni angka yang dipakai laporan tahunan Access Now.")
+        with st.expander("Naik atau turun dibanding tahun sebelumnya?"):
+            st.dataframe(
+                analisis.perubahan_tahunan(df).iloc[::-1], width="stretch", hide_index=True,
+                column_config={
+                    "tahun": st.column_config.NumberColumn("Tahun", format="%d"),
+                    "jumlah": "Dimulai",
+                    "selisih": st.column_config.NumberColumn("Selisih", format="%+.0f"),
+                    "persen": st.column_config.NumberColumn("Perubahan", format="%+.1f%%"),
+                },
+            )
     with kanan:
         pk = analisis.per_kategori(df, "pemicu")
         fig = px.bar(pk.iloc[::-1], x="jumlah", y="pemicu", orientation="h", color="pemicu",
