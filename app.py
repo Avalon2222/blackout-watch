@@ -382,6 +382,12 @@ with tab_tren:
     fig.update_yaxes(autorange="reversed", tickfont=dict(size=10))
     st.plotly_chart(rapikan(fig, max(320, 22 * len(gantt) + 120)), width="stretch")
 
+    st.subheader("Bandingkan dua negara")
+    b1, b2 = st.columns(2)
+    negara_a = b1.selectbox("Negara pertama", daftar_negara, index=bawaan, key="banding_a")
+    negara_b = b2.selectbox("Negara kedua", daftar_negara, index=min(1, len(daftar_negara) - 1), key="banding_b")
+    st.dataframe(analisis.bandingkan_negara(df, negara_a, negara_b), width="stretch", hide_index=True)
+
     if mode_belajar:
         with st.expander("🎓 Membaca grafik tren dan Sankey"):
             st.markdown(

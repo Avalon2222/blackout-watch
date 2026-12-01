@@ -827,3 +827,20 @@ def test_cari_kata_kosong_mengembalikan_semua(df_kecil):
     assert len(analisis.cari(df_kecil, None)) == len(df_kecil)
     # karakter regex diperlakukan sebagai teks biasa
     assert analisis.cari(df_kecil, "(").empty
+
+
+def test_bandingkan_negara_dua_kolom_berdampingan(df_kecil):
+    hasil = analisis.bandingkan_negara(df_kecil, "India", "Myanmar")
+    assert list(hasil.columns) == ["metrik", "India", "Myanmar"]
+    baris = hasil.set_index("metrik")
+    assert baris.loc["Pemutusan", "India"] == "2"
+    assert baris.loc["Total hari gelap", "India"] == "216.0"
+    assert baris.loc["Masih berlangsung", "Myanmar"] == "1"
+    assert baris.loc["Pemicu utama", "Myanmar"] in {"Instabilitas politik", "Unjuk rasa"}
+    assert baris.loc["Tahun pertama", "India"] == "2019"
+
+
+def test_bandingkan_negara_tanpa_data_tetap_tampil(df_kecil):
+    hasil = analisis.bandingkan_negara(df_kecil, "India", "Atlantis").set_index("metrik")
+    assert hasil.loc["Pemutusan", "Atlantis"] == "0"
+    assert hasil.loc["Pemicu utama", "Atlantis"] == "-"
