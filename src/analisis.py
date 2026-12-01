@@ -334,3 +334,23 @@ def bandingkan_negara(df: pd.DataFrame, negara_a: str, negara_b: str) -> pd.Data
         ]
     # Dua negara yang sama cukup satu kolom (dict menimpa kunci yang sama).
     return pd.DataFrame(kolom, index=metrik).astype(str).rename_axis("metrik").reset_index()
+
+
+def perubahan_tahunan(df: pd.DataFrame) -> pd.DataFrame:
+    """Jumlah pemutusan per tahun mulai beserta selisih dan persen perubahan dibanding tahun sebelumnya.
+
+    Tahun yang kosong di tengah rentang tetap muncul dengan jumlah 0 agar selisihnya jujur. Persen perubahan
+    dari tahun dengan jumlah 0 dibiarkan kosong (NaN), bukan inf.
+    """
+    tahun = pd.to_numeric(df["tahun"], errors="coerce").dropna().astype(int)
+    if tahun.empty:
+        return pd.DataFrame(columns=["tahun", "jumlah", "selisih", "persen"])
+    jumlah = tahun.value_counts().reindex(range(tahun.min(), tahun.max() + 1), fill_value=0).sort_index()
+    sebelumnya = jumlah.shift(1)
+    persen = ((jumlah - sebelumnya) / sebelumnya.where(sebelumnya > 0) * 100).round(1)
+    return pd.DataFrame({
+        "tahun": jumlah.index.astype(int),
+        "jumlah": jumlah.to_numpy(dtype=int),
+        "selisih": (jumlah - sebelumnya).to_numpy(),
+        "persen": persen.to_numpy(),
+    })

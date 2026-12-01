@@ -844,3 +844,17 @@ def test_bandingkan_negara_tanpa_data_tetap_tampil(df_kecil):
     hasil = analisis.bandingkan_negara(df_kecil, "India", "Atlantis").set_index("metrik")
     assert hasil.loc["Pemutusan", "Atlantis"] == "0"
     assert hasil.loc["Pemicu utama", "Atlantis"] == "-"
+
+
+def test_perubahan_tahunan_isi_tahun_kosong_dan_persen(df_kecil):
+    hasil = analisis.perubahan_tahunan(df_kecil)
+    assert list(hasil["tahun"]) == [2019, 2020, 2021, 2022, 2023]
+    assert list(hasil["jumlah"]) == [2, 0, 3, 0, 1]
+    assert pd.isna(hasil.loc[0, "selisih"]) and pd.isna(hasil.loc[0, "persen"])
+    assert hasil.loc[1, "persen"] == -100.0
+    # Dari 0 ke 3: selisih ada, persen tidak terdefinisi.
+    assert hasil.loc[2, "selisih"] == 3 and pd.isna(hasil.loc[2, "persen"])
+
+
+def test_perubahan_tahunan_data_kosong(df_kecil):
+    assert analisis.perubahan_tahunan(df_kecil.iloc[0:0]).empty
