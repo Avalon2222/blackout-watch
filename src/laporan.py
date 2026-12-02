@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from src import analisis
+
 
 def cek_kualitas(df: pd.DataFrame) -> pd.DataFrame:
     """Daftar pemeriksaan kualitas data: kolom pemeriksaan, nilai, status ("ok" / "perhatian")."""
@@ -40,3 +42,30 @@ def cek_kualitas(df: pd.DataFrame) -> pd.DataFrame:
     catat("Tahun tidak cocok dengan tanggal mulai", tahun_beda, tahun_beda > 0)
 
     return pd.DataFrame(baris, columns=["pemeriksaan", "nilai", "status"])
+
+
+def _ribuan(angka: float) -> str:
+    return f"{int(round(angka)):,}".replace(",", ".")
+
+
+def laporan_markdown(df: pd.DataFrame, tahun_awal: int, tahun_akhir: int, n_teratas: int = 5) -> str:
+    """Laporan ringkas berformat Markdown untuk data sesuai filter (siap ditempel ke catatan atau email)."""
+    ring = analisis.ringkasan(df)
+    judul = f"# Blackout Watch: pemutusan internet {tahun_awal}–{tahun_akhir}"
+    baris = [
+        judul,
+        "",
+        f"- Pemutusan tercatat: **{_ribuan(ring['jumlah'])}** di **{ring['negara']}** negara",
+        f"- Total hari gelap: **{_ribuan(ring['hari'])}** (median {ring['median_hari']:.0f} hari)",
+        f"- Terkait kerusuhan: **{ring['persen_kerusuhan']:.0f}%**",
+        f"- Masih berlangsung: **{ring['berlangsung']}**",
+    ]
+    if not df.empty:
+        teratas = analisis.top_negara(df, n_teratas)
+        baris += ["", f"## {min(n_teratas, len(teratas))} negara terbanyak", "", "| Negara | Pemutusan |", "|---|---|"]
+        baris += [f"| {r.negara} | {_ribuan(r.jumlah)} |" for r in teratas.itertuples()]
+        pemicu = df["pemicu"].value_counts()
+        baris += ["", "## Pemicu", "", "| Pemicu | Jumlah |", "|---|---|"]
+        baris += [f"| {nama} | {_ribuan(jumlah)} |" for nama, jumlah in pemicu.items()]
+    baris += ["", "_Sumber: Access Now #KeepItOn, diolah di Blackout Watch._"]
+    return "\n".join(baris)
