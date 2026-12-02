@@ -23,7 +23,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import analisis, ioda, muat_data
+from src import analisis, laporan, ioda, muat_data
 from src.negara import nama_dari_iso2
 
 # ----------------------------------------------------------------------------
@@ -711,6 +711,11 @@ with tab_data:
     )
     st.download_button("⬇️ Download CSV (sesuai filter)", df_tabel.to_csv(index=False).encode("utf-8"),
                        f"shutdown_{tahun_awal}_{tahun_akhir}.csv", "text/csv")
+
+    with st.expander("🩺 Cek kualitas data (sesuai filter)"):
+        st.caption("Pemeriksaan otomatis: ID ganda, tanggal terbalik, durasi negatif, tahun yang tidak cocok. "
+                   "Baris berstatus *perhatian* layak dicek sebelum angka dikutip.")
+        st.dataframe(laporan.cek_kualitas(df_tabel), width="stretch", hide_index=True)
 
     st.subheader("Sumber")
     st.markdown(

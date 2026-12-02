@@ -1,0 +1,42 @@
+"""Laporan dan pemeriksaan kualitas data.
+
+APA: fungsi murni untuk memeriksa kesehatan tabel pemutusan, menyusun laporan Markdown, dan membuat
+teks ringkas yang siap dibagikan. MENGAPA: angka di dashboard hanya bisa dipercaya kalau datanya
+diperiksa dulu, dan hasil analisis sering perlu dibawa keluar aplikasi (laporan, pesan, catatan).
+"""
+from __future__ import annotations
+
+import pandas as pd
+
+
+def cek_kualitas(df: pd.DataFrame) -> pd.DataFrame:
+    """Daftar pemeriksaan kualitas data: kolom pemeriksaan, nilai, status ("ok" / "perhatian")."""
+    baris: list[tuple[str, str, str]] = []
+
+    def catat(nama: str, nilai: int | float | str, bermasalah: bool) -> None:
+        baris.append((nama, str(nilai), "perhatian" if bermasalah else "ok"))
+
+    catat("Jumlah baris", len(df), len(df) == 0)
+    if df.empty:
+        return pd.DataFrame(baris, columns=["pemeriksaan", "nilai", "status"])
+
+    dobel = int(df["id"].duplicated().sum()) if "id" in df.columns else 0
+    catat("ID ganda", dobel, dobel > 0)
+
+    negara_kosong = int(df["negara"].fillna("").astype(str).str.strip().eq("").sum())
+    catat("Negara kosong", negara_kosong, negara_kosong > 0)
+
+    tanpa_selesai = int(df["selesai"].isna().sum())
+    catat("Tanpa tanggal selesai", f"{tanpa_selesai} ({tanpa_selesai / len(df) * 100:.0f}%)", tanpa_selesai / len(df) > 0.5)
+
+    terbalik = int((df["selesai"] < df["mulai"]).sum())
+    catat("Selesai sebelum mulai", terbalik, terbalik > 0)
+
+    durasi_negatif = int((df["durasi_hari"] < 0).sum())
+    catat("Durasi negatif", durasi_negatif, durasi_negatif > 0)
+
+    tahun_mulai = pd.to_datetime(df["mulai"]).dt.year
+    tahun_beda = int((tahun_mulai.notna() & (tahun_mulai != df["tahun"])).sum())
+    catat("Tahun tidak cocok dengan tanggal mulai", tahun_beda, tahun_beda > 0)
+
+    return pd.DataFrame(baris, columns=["pemeriksaan", "nilai", "status"])
