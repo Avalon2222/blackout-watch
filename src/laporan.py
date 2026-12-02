@@ -84,3 +84,23 @@ def teks_bagikan(df: pd.DataFrame, tahun_awal: int, tahun_akhir: int, batas: int
     if len(teks) > batas:
         teks = teks[: batas - 1].rstrip() + "…"
     return teks
+
+
+def kamus_kolom(df: pd.DataFrame, keterangan: dict[str, str] | None = None) -> pd.DataFrame:
+    """Kamus kolom otomatis: nama, tipe data, persentase terisi, contoh nilai, dan keterangan (jika ada)."""
+    keterangan = keterangan or {}
+    baris = []
+    for kolom in df.columns:
+        seri = df[kolom]
+        terisi = seri.notna() & ~seri.astype(str).str.strip().eq("")
+        contoh = seri[terisi]
+        baris.append(
+            {
+                "kolom": kolom,
+                "tipe": str(seri.dtype),
+                "terisi_persen": round(float(terisi.mean() * 100), 1) if len(seri) else 0.0,
+                "contoh": str(contoh.iloc[0]) if len(contoh) else "",
+                "keterangan": keterangan.get(kolom, ""),
+            }
+        )
+    return pd.DataFrame(baris, columns=["kolom", "tipe", "terisi_persen", "contoh", "keterangan"])
