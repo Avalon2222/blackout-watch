@@ -711,6 +711,9 @@ with tab_data:
     )
     st.download_button("⬇️ Download CSV (sesuai filter)", df_tabel.to_csv(index=False).encode("utf-8"),
                        f"shutdown_{tahun_awal}_{tahun_akhir}.csv", "text/csv")
+    st.download_button("📝 Unduh laporan Markdown", laporan.laporan_markdown(df_tabel, tahun_awal, tahun_akhir).encode("utf-8"),
+                       f"laporan_blackout_{tahun_awal}_{tahun_akhir}.md", "text/markdown",
+                       help="Ringkasan angka utama, negara terbanyak, dan pemicu sesuai filter dalam format Markdown.")
 
     with st.expander("🩺 Cek kualitas data (sesuai filter)"):
         st.caption("Pemeriksaan otomatis: ID ganda, tanggal terbalik, durasi negatif, tahun yang tidak cocok. "

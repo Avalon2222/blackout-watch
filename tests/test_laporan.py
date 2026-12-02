@@ -41,3 +41,18 @@ def test_cek_kualitas_kosong():
     hasil = laporan.cek_kualitas(pd.DataFrame())
     assert len(hasil) == 1
     assert hasil.iloc[0]["status"] == "perhatian"
+
+
+def test_laporan_markdown_berisi_angka_utama(df_kecil):
+    teks = laporan.laporan_markdown(df_kecil, 2019, 2023)
+    assert teks.startswith("# Blackout Watch: pemutusan internet 2019–2023")
+    assert "**6** di **4** negara" in teks
+    assert "| India | 2 |" in teks
+    assert "| Unjuk rasa | 3 |" in teks
+    assert "Masih berlangsung: **1**" in teks
+
+
+def test_laporan_markdown_kosong_tetap_valid():
+    teks = laporan.laporan_markdown(pd.DataFrame(columns=["negara", "durasi_hari", "kekerasan", "pemicu", "status"]), 2016, 2025)
+    assert "**0** di **0** negara" in teks
+    assert "negara terbanyak" not in teks
