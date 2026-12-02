@@ -56,3 +56,21 @@ def test_laporan_markdown_kosong_tetap_valid():
     teks = laporan.laporan_markdown(pd.DataFrame(columns=["negara", "durasi_hari", "kekerasan", "pemicu", "status"]), 2016, 2025)
     assert "**0** di **0** negara" in teks
     assert "negara terbanyak" not in teks
+
+
+def test_teks_bagikan_padat_dan_lengkap(df_kecil):
+    teks = laporan.teks_bagikan(df_kecil, 2019, 2023)
+    assert teks.startswith("Blackout Watch 2019–2023: 6 pemutusan internet di 4 negara")
+    assert "Terbanyak: India (2 kali)" in teks
+    assert teks.endswith("#KeepItOn")
+    assert len(teks) <= 280
+
+
+def test_teks_bagikan_dipotong_sesuai_batas(df_kecil):
+    teks = laporan.teks_bagikan(df_kecil, 2019, 2023, batas=60)
+    assert len(teks) == 60 and teks.endswith("…")
+
+
+def test_teks_bagikan_kosong():
+    kosong = pd.DataFrame(columns=["negara", "durasi_hari", "kekerasan", "pemicu", "status"])
+    assert "tidak ada pemutusan" in laporan.teks_bagikan(kosong, 2016, 2025)

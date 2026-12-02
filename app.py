@@ -715,6 +715,10 @@ with tab_data:
                        f"laporan_blackout_{tahun_awal}_{tahun_akhir}.md", "text/markdown",
                        help="Ringkasan angka utama, negara terbanyak, dan pemicu sesuai filter dalam format Markdown.")
 
+    with st.expander("📣 Teks ringkas untuk dibagikan"):
+        st.caption("Satu paragraf (maks. 280 karakter) yang merangkum filter saat ini. Salin dari kotak di bawah.")
+        st.code(laporan.teks_bagikan(df_tabel, tahun_awal, tahun_akhir), language=None)
+
     with st.expander("🩺 Cek kualitas data (sesuai filter)"):
         st.caption("Pemeriksaan otomatis: ID ganda, tanggal terbalik, durasi negatif, tahun yang tidak cocok. "
                    "Baris berstatus *perhatian* layak dicek sebelum angka dikutip.")

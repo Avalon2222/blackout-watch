@@ -69,3 +69,18 @@ def laporan_markdown(df: pd.DataFrame, tahun_awal: int, tahun_akhir: int, n_tera
         baris += [f"| {nama} | {_ribuan(jumlah)} |" for nama, jumlah in pemicu.items()]
     baris += ["", "_Sumber: Access Now #KeepItOn, diolah di Blackout Watch._"]
     return "\n".join(baris)
+
+
+def teks_bagikan(df: pd.DataFrame, tahun_awal: int, tahun_akhir: int, batas: int = 280) -> str:
+    """Satu paragraf pendek (maks. `batas` karakter) yang merangkum data sesuai filter, siap ditempel ke media sosial."""
+    ring = analisis.ringkasan(df)
+    if ring["jumlah"] == 0:
+        return f"Blackout Watch {tahun_awal}–{tahun_akhir}: tidak ada pemutusan internet yang cocok dengan filter."
+    teks = (
+        f"Blackout Watch {tahun_awal}–{tahun_akhir}: {_ribuan(ring['jumlah'])} pemutusan internet di {ring['negara']} negara, "
+        f"total {_ribuan(ring['hari'])} hari gelap. Terbanyak: {ring['negara_teratas']} ({_ribuan(ring['jumlah_teratas'])} kali). "
+        f"{ring['persen_kerusuhan']:.0f}% terkait kerusuhan. #KeepItOn"
+    )
+    if len(teks) > batas:
+        teks = teks[: batas - 1].rstrip() + "…"
+    return teks
