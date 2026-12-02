@@ -115,6 +115,27 @@ def tanggal_id(ts) -> str:
     return pd.Timestamp(ts).strftime("%d %b %Y")
 
 
+KETERANGAN_KOLOM = {
+    "id": "Nomor unik pemutusan setelah penggabungan duplikat",
+    "negara": "Nama negara (Bahasa Indonesia)",
+    "iso3": "Kode negara ISO 3166-1 alpha-3",
+    "wilayah": "Kawasan menurut pengelompokan Access Now",
+    "tahun": "Tahun mulai pemutusan",
+    "mulai": "Tanggal mulai", "selesai": "Tanggal selesai (kosong jika tidak diketahui / masih berlangsung)",
+    "durasi_hari": "Lama pemutusan dalam hari",
+    "status": "Selesai atau Berlangsung",
+    "daerah": "Wilayah terdampak di dalam negara",
+    "jenis": "Pemutusan total atau pelambatan",
+    "jaringan": "Jaringan yang diputus (seluler, broadband)",
+    "cakupan_layanan": "Seluruh jaringan atau platform tertentu",
+    "pemicu": "Penyebab menurut dokumentasi Access Now",
+    "alasan_pemerintah": "Alasan resmi yang disebut pemerintah",
+    "diperintahkan_oleh": "Otoritas yang memerintahkan",
+    "kekerasan": "Apakah disertai kekerasan",
+    "platform": "Platform yang diblokir, dipisah titik koma",
+    "sumber_url": "Tautan sumber",
+}
+
 # ----------------------------------------------------------------------------
 # 1. MUAT DATA (di-cache: CSV hanya dibaca sekali meskipun halaman dijalankan ulang)
 # ----------------------------------------------------------------------------
@@ -723,6 +744,13 @@ with tab_data:
         st.caption("Pemeriksaan otomatis: ID ganda, tanggal terbalik, durasi negatif, tahun yang tidak cocok. "
                    "Baris berstatus *perhatian* layak dicek sebelum angka dikutip.")
         st.dataframe(laporan.cek_kualitas(df_tabel), width="stretch", hide_index=True)
+
+    with st.expander("📖 Kamus kolom"):
+        st.caption("Tipe data, persentase terisi, dan contoh nilai setiap kolom; berguna sebelum mengolah CSV hasil unduhan.")
+        st.dataframe(
+            laporan.kamus_kolom(df_tabel, KETERANGAN_KOLOM), width="stretch", hide_index=True,
+            column_config={"terisi_persen": st.column_config.ProgressColumn("Terisi", format="%.0f%%", min_value=0, max_value=100)},
+        )
 
     st.subheader("Sumber")
     st.markdown(

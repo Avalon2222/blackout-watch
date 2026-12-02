@@ -74,3 +74,19 @@ def test_teks_bagikan_dipotong_sesuai_batas(df_kecil):
 def test_teks_bagikan_kosong():
     kosong = pd.DataFrame(columns=["negara", "durasi_hari", "kekerasan", "pemicu", "status"])
     assert "tidak ada pemutusan" in laporan.teks_bagikan(kosong, 2016, 2025)
+
+
+def test_kamus_kolom_menghitung_terisi_dan_contoh(df_kecil):
+    kamus = laporan.kamus_kolom(df_kecil, {"negara": "Nama negara"}).set_index("kolom")
+    assert kamus.loc["negara", "keterangan"] == "Nama negara"
+    assert kamus.loc["negara", "contoh"] == "India"
+    assert kamus.loc["selesai", "terisi_persen"] == 83.3  # 1 dari 6 NaT
+    assert kamus.loc["platform", "terisi_persen"] == 50.0  # string kosong dihitung belum terisi
+    assert kamus.loc["platform", "contoh"] == "WhatsApp; Facebook"
+    assert kamus.loc["keterangan", "contoh"] == ""
+
+
+def test_kamus_kolom_kosong():
+    kamus = laporan.kamus_kolom(pd.DataFrame(columns=["a", "b"]))
+    assert list(kamus["kolom"]) == ["a", "b"]
+    assert (kamus["terisi_persen"] == 0.0).all()
