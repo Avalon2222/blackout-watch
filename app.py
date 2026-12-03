@@ -210,6 +210,15 @@ with st.sidebar:
         "Hitung yang masih berjalan dari tahun sebelumnya", value=False,
         help="Cara Access Now menghitung laporan tahunan: pemutusan 2019–2021 dihitung di tiga tahun. Bawaan: dihitung di tahun mulai saja.",
     )
+    # APA: filter aktif ditulis ke URL. MENGAPA: alamat halaman bisa disalin untuk membagikan tampilan ini;
+    # nilai bawaan tidak ditulis supaya tautan tetap pendek.
+    nilai_url = {"tahun": (tahun_awal, tahun_akhir), "pemicu": pemicu_pilihan, "wilayah": wilayah_pilihan,
+                 "jenis": jenis_pilihan, "jaringan": hanya_jaringan}
+    bawaan_url = {"tahun": (TAHUN_MIN, TAHUN_MAX), "pemicu": URUTAN_PEMICU, "wilayah": semua_wilayah,
+                  "jenis": semua_jenis, "jaringan": False}
+    tautan.terapkan(st.query_params, tautan.buat_params(nilai_url, bawaan_url), list(bawaan_url))
+    st.caption("🔗 Filter tersimpan di alamat halaman. Salin URL untuk membagikan tampilan ini.")
+
     mode_belajar = st.toggle("🎓 Mode belajar", value=False, help="Tampilkan penjelasan dan potongan kode di setiap bagian.")
     st.caption("Data: Access Now #KeepItOn, IODA, UCDP. Lihat tab *Data & Sumber*.")
 
