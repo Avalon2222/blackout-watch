@@ -23,7 +23,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import analisis, glosarium, laporan, ioda, muat_data
+from src import analisis, glosarium, laporan, ioda, muat_data, tautan
 from src.negara import nama_dari_iso2
 
 # ----------------------------------------------------------------------------
@@ -178,22 +178,32 @@ df_semua, konflik_semua = ambil_data()
 # 2. SIDEBAR: filter
 # ----------------------------------------------------------------------------
 with st.sidebar:
+    # APA: nilai awal filter bisa datang dari URL, dibaca sekali per sesi. MENGAPA: tautan yang dibagikan
+    # membuka tampilan yang sama, dan URL rusak cukup diabaikan.
+    if "params_awal" not in st.session_state:
+        st.session_state.params_awal = st.query_params.to_dict()
+    params_url = st.session_state.params_awal
+
     st.title("📵 Blackout Watch")
     st.caption("Siapa yang mematikan internet, di mana, dan dengan alasan apa. 2016–2025, plus deteksi live.")
 
     st.subheader("Filter")
-    tahun_awal, tahun_akhir = st.slider("Rentang tahun", TAHUN_MIN, TAHUN_MAX, (TAHUN_MIN, TAHUN_MAX))
+    tahun_awal, tahun_akhir = st.slider(
+        "Rentang tahun", TAHUN_MIN, TAHUN_MAX,
+        tautan.baca_rentang(params_url, "tahun", TAHUN_MIN, TAHUN_MAX, (TAHUN_MIN, TAHUN_MAX)),
+    )
     pemicu_pilihan = st.multiselect(
-        "Pemicu", URUTAN_PEMICU, default=URUTAN_PEMICU,
+        "Pemicu", URUTAN_PEMICU, default=tautan.baca_daftar(params_url, "pemicu", URUTAN_PEMICU, URUTAN_PEMICU),
         help="Penyebab sebenarnya menurut dokumentasi Access Now, bukan alasan resmi pemerintah.",
     )
     semua_wilayah = sorted(df_semua["wilayah"].unique())
-    wilayah_pilihan = st.multiselect("Wilayah", semua_wilayah, default=semua_wilayah)
+    wilayah_pilihan = st.multiselect("Wilayah", semua_wilayah,
+                                     default=tautan.baca_daftar(params_url, "wilayah", semua_wilayah, semua_wilayah))
     semua_jenis = ["Pemutusan", "Pelambatan", "Pemutusan & pelambatan", "Tidak diketahui"]
-    jenis_pilihan = st.multiselect("Jenis", semua_jenis, default=semua_jenis,
+    jenis_pilihan = st.multiselect("Jenis", semua_jenis, default=tautan.baca_daftar(params_url, "jenis", semua_jenis, semua_jenis),
                                    help="Pemutusan = akses hilang total; pelambatan = sengaja dibuat sangat lambat.")
     hanya_jaringan = st.toggle(
-        "Hanya pemutusan seluruh jaringan", value=False,
+        "Hanya pemutusan seluruh jaringan", value=tautan.baca_saklar(params_url, "jaringan", False),
         help="Sembunyikan pemblokiran platform tertentu (misalnya hanya WhatsApp) dan tampilkan pemutusan jaringan penuh saja.",
     )
     sertakan_berjalan = st.toggle(
