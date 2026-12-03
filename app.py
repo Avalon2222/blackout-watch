@@ -23,7 +23,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import analisis, laporan, ioda, muat_data
+from src import analisis, glosarium, laporan, ioda, muat_data
 from src.negara import nama_dari_iso2
 
 # ----------------------------------------------------------------------------
@@ -784,6 +784,15 @@ Detail kolom, aturan penggabungan duplikat, dan terjemahan kategori ada di [`dat
 # TAB 7: CARA KERJA
 # ----------------------------------------------------------------------------
 with tab_cara:
+    # APA: glosarium yang bisa dicari. MENGAPA: banyak singkatan teknis; pembaca baru bisa langsung mencari artinya.
+    with st.expander("📖 Glosarium istilah"):
+        kueri_istilah = st.text_input("Cari istilah", placeholder="contoh: IODA", key="cari_istilah")
+        hasil_istilah = glosarium.cari_istilah(kueri_istilah)
+        if not hasil_istilah:
+            st.caption("Istilah tidak ditemukan. Coba kata lain.")
+        for istilah, arti in hasil_istilah:
+            st.markdown(f"**{istilah}**: {arti}")
+
     st.markdown(
         """
 ### Alur data
