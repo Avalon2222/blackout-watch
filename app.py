@@ -23,7 +23,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import aksesibel, analisis, glosarium, laporan, ioda, muat_data, tautan
+from src import aksesibel, analisis, glosarium, kesegaran, laporan, ioda, muat_data, tautan
 from src.negara import nama_dari_iso2
 
 # ----------------------------------------------------------------------------
@@ -254,6 +254,17 @@ k5.metric("Terbanyak", ring["negara_teratas"], f"{ribuan(ring['jumlah_teratas'])
 if df.empty:
     st.warning("Tidak ada data untuk kombinasi filter ini. Longgarkan filter di sidebar.")
     st.stop()
+
+# APA: tanggal terakhir tiap dataset + umurnya, ringkasannya tampil di sidebar.
+# MENGAPA: pembaca langsung tahu seberapa baru data yang dilihat, dan pipeline pembaruan
+# yang macet cepat terlihat.
+KESEGARAN = [
+    kesegaran.ringkas_dataset("Shutdown internet (KeepItOn)", df_semua["mulai"], "tahunan"),
+    kesegaran.ringkas_dataset("Sinyal IODA Indonesia (cadangan)", muat_data.muat_potret_ioda("sinyal_indonesia_7hari")["waktu"], "mingguan"),
+    kesegaran.ringkas_dataset("Gangguan IODA dunia (cadangan)", muat_data.muat_potret_ioda("kejadian_dunia_30hari")["mulai"], "mingguan"),
+    kesegaran.ringkas_dataset("Korban konflik (UCDP)", konflik_semua["tahun"], "tahunan", jenis="tahun"),
+]
+st.sidebar.caption(kesegaran.teks_lencana(KESEGARAN[0]))
 
 tab_peta, tab_tren, tab_indo, tab_live, tab_konflik, tab_data, tab_cara = st.tabs(
     ["🗺️ Peta dunia", "📈 Tren & pemicu", "🇮🇩 Indonesia", "📡 Live (IODA)", "⚔️ Shutdown vs konflik", "📋 Data & Sumber", "🧭 Cara Kerja"]
