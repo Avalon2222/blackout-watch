@@ -39,6 +39,16 @@ melakukannya?* Access Now telah mendokumentasikan setiap pemutusan sejak 2016 de
 yang diblokir, dan sumbernya. Proyek ini mengubah spreadsheet 45 kolom itu menjadi peta dan grafik, menyandingkannya
 dengan pengukuran otomatis IODA, lalu menguji satu dugaan: pemutusan internet mengikuti konflik.
 
+## 🚀 Mulai dari sini
+
+**Negara mana yang paling sering memutus internet warganya, dan mengapa?** Buka aplikasinya, lalu coba tiga langkah ini:
+
+1. **🗺️ Peta dunia**: Lihat negara yang paling sering memutus internet, lalu arahkan kursor ke satu negara untuk angka lengkapnya.
+2. **📈 Tren & pemicu**: Lihat pemicu yang paling sering muncul dan perubahan jumlah pemutusan dari tahun ke tahun.
+3. **🇮🇩 Indonesia**: Baca rangkuman pemutusan di Indonesia, lalu cek sinyal IODA tujuh hari terakhir.
+
+Langkah yang sama juga tampil di aplikasi, di expander **🚀 Mulai dari sini** di atas deretan tab.
+
 ## Fitur
 
 | Tab | Isi |
