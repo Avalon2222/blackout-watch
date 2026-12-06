@@ -23,7 +23,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from src import aksesibel, analisis, glosarium, kesegaran, laporan, ioda, muat_data, tautan
+from src import aksesibel, analisis, glosarium, kesegaran, laporan, ioda, muat_data, panduan, tautan
 from src.negara import nama_dari_iso2
 
 # ----------------------------------------------------------------------------
@@ -265,15 +265,26 @@ KESEGARAN = [
     kesegaran.ringkas_dataset("Korban konflik (UCDP)", konflik_semua["tahun"], "tahunan", jenis="tahun"),
 ]
 st.sidebar.caption(kesegaran.teks_lencana(KESEGARAN[0]))
+tampil_tips = st.sidebar.toggle("💡 Tips per tab", value=True,
+                                 help="Satu tips singkat di atas setiap tab, berganti setiap hari.")
 
-tab_peta, tab_tren, tab_indo, tab_live, tab_konflik, tab_data, tab_cara = st.tabs(
-    ["🗺️ Peta dunia", "📈 Tren & pemicu", "🇮🇩 Indonesia", "📡 Live (IODA)", "⚔️ Shutdown vs konflik", "📋 Data & Sumber", "🧭 Cara Kerja"]
-)
+
+def tampilkan_tip(label: str) -> None:
+    """Satu tips singkat di atas tab, berganti setiap hari (lihat src/panduan.py)."""
+    tip = panduan.tip_hari_ini(label) if tampil_tips else None
+    if tip:
+        st.caption(panduan.teks_tip(tip))
+
+
+LABEL_TAB = ["🗺️ Peta dunia", "📈 Tren & pemicu", "🇮🇩 Indonesia", "📡 Live (IODA)", "⚔️ Shutdown vs konflik",
+             "📋 Data & Sumber", "🧭 Cara Kerja"]
+tab_peta, tab_tren, tab_indo, tab_live, tab_konflik, tab_data, tab_cara = st.tabs(LABEL_TAB)
 
 # ----------------------------------------------------------------------------
 # TAB 1: PETA DUNIA
 # ----------------------------------------------------------------------------
 with tab_peta:
+    tampilkan_tip(LABEL_TAB[0])
     temuan = analisis.insight_otomatis(df)
     if temuan:
         st.markdown("**Temuan cepat:**\n" + "\n".join(f"- {k}" for k in temuan))
@@ -345,6 +356,7 @@ Plotly mengenali negara dari kode ISO-3 (`IDN`, `IND`). Pemetaan nama Access Now
 # TAB 2: TREN & PEMICU
 # ----------------------------------------------------------------------------
 with tab_tren:
+    tampilkan_tip(LABEL_TAB[1])
     kiri, kanan = st.columns([3, 2])
     with kiri:
         pt = analisis.per_tahun(df, "pemicu")
@@ -484,6 +496,7 @@ klasik: yang terjadi adalah demonstrasi, yang disebut pemerintah adalah hoaks.
 # TAB 3: INDONESIA
 # ----------------------------------------------------------------------------
 with tab_indo:
+    tampilkan_tip(LABEL_TAB[2])
     prof = analisis.profil_negara(df_semua, "Indonesia")
     tabel_id = prof["tabel"]
     r = prof["ringkasan"]
@@ -596,6 +609,7 @@ skrip ETL. Pola *try live, fall back to snapshot* ini membuat aplikasi tidak per
 # TAB 4: LIVE (IODA)
 # ----------------------------------------------------------------------------
 with tab_live:
+    tampilkan_tip(LABEL_TAB[3])
     hari_live = st.radio("Jendela waktu", [7, 30], horizontal=True, format_func=lambda h: f"{h} hari terakhir")
     kolom_a, kolom_b = st.columns([5, 1])
     with kolom_b:
@@ -676,6 +690,7 @@ aplikasi tidak terlihat sama sekali karena rute dan ping tetap normal.
 # TAB 5: SHUTDOWN VS KONFLIK
 # ----------------------------------------------------------------------------
 with tab_konflik:
+    tampilkan_tip(LABEL_TAB[4])
     gab = analisis.gabung_konflik(df, konflik_semua, max(tahun_awal, 2016), min(tahun_akhir, 2025))
     kor = analisis.korelasi_konflik(gab)
     c1, c2, c3 = st.columns(3)
@@ -744,6 +759,7 @@ sebaliknya. Korelasi bukan sebab-akibat: keduanya bisa sama-sama akibat dari pem
 # TAB 6: DATA & SUMBER
 # ----------------------------------------------------------------------------
 with tab_data:
+    tampilkan_tip(LABEL_TAB[5])
     kata_cari = st.text_input("🔎 Cari di tabel", placeholder="mis. india kashmir, ujian, whatsapp",
                               help="Semua kata harus muncul di negara, daerah, pemicu, platform, atau keterangan.")
     df_tabel = analisis.cari(df, kata_cari)
@@ -814,6 +830,7 @@ Detail kolom, aturan penggabungan duplikat, dan terjemahan kategori ada di [`dat
 # TAB 7: CARA KERJA
 # ----------------------------------------------------------------------------
 with tab_cara:
+    tampilkan_tip(LABEL_TAB[6])
     # APA: cakupan dan umur setiap dataset. MENGAPA: rincian dari lencana 🕒 di sidebar.
     with st.expander("📅 Cakupan & kesegaran data"):
         st.caption("Tanggal terakhir tiap dataset dibanding hari ini. Status mengikuti jadwal pembaruan sumbernya: "
