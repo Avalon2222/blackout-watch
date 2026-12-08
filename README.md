@@ -198,6 +198,20 @@ di baliknya.
 - [ ] Animasi choropleth per tahun dan normalisasi per jumlah pengguna internet (ITU).
 - [ ] Peringatan otomatis: GitHub Actions memeriksa IODA tiap jam dan membuka *issue* jika sinyal Indonesia anjlok.
 
+## 📚 Cara mengutip
+
+Kalau angka, grafik, atau kode dari proyek ini kamu pakai di tulisan, presentasi, atau laporan, kutip seperti ini (gaya APA):
+
+> Avalon2222. (2026). Blackout Watch [Perangkat lunak]. GitHub. https://github.com/Avalon2222/blackout-watch. Aplikasi web: https://blackout-watch.streamlit.app.
+
+Versi BibTeX, kutipan untuk setiap sumber data, dan tombol unduh `.bib` ada di aplikasi, bagian **📚 Cara mengutip** (satu tempat dengan glosarium). GitHub juga membaca [`CITATION.cff`](CITATION.cff), jadi tombol **Cite this repository** di sidebar repo langsung memberi format APA dan BibTeX.
+
+Yang paling penting tetap sumber aslinya. Sebutkan juga:
+
+- [#KeepItOn STOP: Shutdown Tracker Optimization Project](https://www.accessnow.org/keepiton-data/), Access Now. Lisensi: Atribusi "#KeepItOn, Access Now"
+- [IODA: Internet Outage Detection and Analysis](https://ioda.inetintel.cc.gatech.edu/), Georgia Institute of Technology
+- [UCDP Georeferenced Event Dataset (GED) Global version 26.1](https://ucdp.uu.se/downloads/), Uppsala Conflict Data Program. Lisensi: CC BY 4.0
+
 ## Lisensi
 
 Kode: MIT. Data: Access Now #KeepItOn STOP dataset (publik, sebutkan Access Now), IODA (Georgia Tech Research
