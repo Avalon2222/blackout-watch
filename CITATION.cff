@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this app, its code, or its numbers, please cite it as below and credit the original data sources listed in references."
+type: software
+title: "Blackout Watch"
+abstract: "Someone pulled the plug. Peta & linimasa pemutusan internet dunia 2016-2025: siapa yang mematikan, saat demo atau perang apa, dan apa dalihnya. Plus deteksi live IODA. Python · Plotly · Streamlit"
+authors:
+  - alias: "Avalon2222"
+repository-code: "https://github.com/Avalon2222/blackout-watch"
+url: "https://blackout-watch.streamlit.app"
+license: MIT
+date-released: "2026-11-05"
+keywords:
+  - "censorship"
+  - "dashboard"
+  - "data-visualization"
+  - "digital-rights"
+  - "geopolitics"
+  - "internet-freedom"
+  - "internet-shutdown"
+  - "ioda"
+references:
+  - type: data
+    title: "#KeepItOn STOP: Shutdown Tracker Optimization Project"
+    authors:
+      - name: "Access Now"
+    url: "https://www.accessnow.org/keepiton-data/"
+    year: 2025
+  - type: data
+    title: "IODA: Internet Outage Detection and Analysis"
+    authors:
+      - name: "Georgia Institute of Technology"
+    url: "https://ioda.inetintel.cc.gatech.edu/"
+  - type: data
+    title: "UCDP Georeferenced Event Dataset (GED) Global version 26.1"
+    authors:
+      - name: "Uppsala Conflict Data Program"
+    url: "https://ucdp.uu.se/downloads/"
+    year: 2026
