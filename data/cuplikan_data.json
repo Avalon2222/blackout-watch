@@ -1,0 +1,114 @@
+{
+  "dibuat": "2026-12-09T13:18:39+07:00",
+  "berkas": {
+    "ioda_kejadian_dunia_30hari.csv": {
+      "nama": "ioda_kejadian_dunia_30hari.csv",
+      "ukuran": 54302,
+      "baris": 500,
+      "kolom": [
+        "lokasi",
+        "nama_en",
+        "mulai",
+        "selesai",
+        "durasi_menit",
+        "sumber",
+        "skor",
+        "sedang_berlangsung"
+      ],
+      "sidik": "15b7a78f291f"
+    },
+    "ioda_kejadian_indonesia.csv": {
+      "nama": "ioda_kejadian_indonesia.csv",
+      "ukuran": 2747,
+      "baris": 24,
+      "kolom": [
+        "lokasi",
+        "nama_en",
+        "mulai",
+        "selesai",
+        "durasi_menit",
+        "sumber",
+        "skor",
+        "sedang_berlangsung"
+      ],
+      "sidik": "e363d54f44fa"
+    },
+    "ioda_ringkasan_30hari.csv": {
+      "nama": "ioda_ringkasan_30hari.csv",
+      "ukuran": 12084,
+      "baris": 155,
+      "kolom": [
+        "kode",
+        "nama_en",
+        "tipe",
+        "jumlah_kejadian",
+        "skor_total",
+        "skor_bgp",
+        "skor_ping",
+        "skor_teleskop",
+        "skor_google"
+      ],
+      "sidik": "fcc6abc92716"
+    },
+    "ioda_sinyal_indonesia_7hari.csv": {
+      "nama": "ioda_sinyal_indonesia_7hari.csv",
+      "ukuran": 81841,
+      "baris": 1682,
+      "kolom": [
+        "waktu",
+        "sumber",
+        "nilai"
+      ],
+      "sidik": "b9023beadf07"
+    },
+    "korban_konflik_negara_tahun.csv": {
+      "nama": "korban_konflik_negara_tahun.csv",
+      "ukuran": 19259,
+      "baris": 706,
+      "kolom": [
+        "iso3",
+        "negara",
+        "tahun",
+        "kejadian",
+        "korban",
+        "korban_sipil"
+      ],
+      "sidik": "8b62004ed56d"
+    },
+    "shutdown_dunia.csv": {
+      "nama": "shutdown_dunia.csv",
+      "ukuran": 1233143,
+      "baris": 1888,
+      "kolom": [
+        "id",
+        "negara",
+        "iso3",
+        "wilayah",
+        "negara_en",
+        "tahun",
+        "mulai",
+        "selesai",
+        "durasi_hari",
+        "status",
+        "tahun_laporan_awal",
+        "tahun_laporan_akhir",
+        "cakupan_wilayah",
+        "daerah",
+        "jenis",
+        "jaringan",
+        "cakupan_layanan",
+        "pemicu",
+        "alasan_pemerintah",
+        "diperintahkan_oleh",
+        "pemilu",
+        "kekerasan",
+        "pelanggaran_ham",
+        "platform",
+        "keterangan",
+        "sumber_url",
+        "tanggal_perkiraan"
+      ],
+      "sidik": "01caa56e3a17"
+    }
+  }
+}
